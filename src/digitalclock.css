@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.clock-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url("./assets/pic.jpg") no-repeat center center/cover;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.clock-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+.clock {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 50px 100px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.clock:hover {
+  transform: scale(1.03);
+}
+
+.clock span {
+  font-size: 5rem;
+  color: #eaf7e2;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5),
+    0 0 15px rgba(150, 255, 150, 0.25);
+  letter-spacing: 3px;
+  font-weight: 600;
+  animation: softGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes softGlow {
+  from {
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.4),
+      0 0 12px rgba(150, 255, 150, 0.15);
+  }
+  to {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6),
+      0 0 18px rgba(150, 255, 150, 0.3);
+  }
+}
+
+@media (max-width: 600px) {
+  .clock {
+    padding: 30px 50px;
+  }
+
+  .clock span {
+    font-size: 3rem;
+  }
+}
