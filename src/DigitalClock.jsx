@@ -20,9 +20,9 @@ function DigitalClock() {
     const meridiem = hours >= 12 ? "PM" : "AM";
 
     hours = hours % 12 || 12;
-    return `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)} ${padZero(
-      meridiem
-    )}`;
+    return `${padZero(hours)}:${padZero(minutes)}:${padZero(
+      seconds
+    )} ${meridiem}`;
   }
 
   function padZero(number) {
